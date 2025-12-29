@@ -1,37 +1,43 @@
+# This function creates a special matrix object that can cache its inverse.
 makeCacheMatrix <- function(x = matrix()) {
   inv <- NULL
   
+  # Set a new matrix value and clear the cached inverse
   set <- function(y) {
     x <<- y
     inv <<- NULL
   }
   
+  # Get the current matrix
   get <- function() x
   
-  setinverse <- function(inverse) {
+  # Store the inverse of the matrix in cache
+  setinv <- function(inverse) {
     inv <<- inverse
   }
   
-  getinverse <- function() inv
+  # Retrieve the cached inverse
+  getinv <- function() inv
   
-  list(
-    set = set,
-    get = get,
-    setinverse = setinverse,
-    getinverse = getinverse
-  )
+  list(set = set,
+       get = get,
+       setinv = setinv,
+       getinv = getinv)
 }
 
+# This function computes the inverse of the matrix.
+# If the inverse has already been calculated, it retrieves it from the cache.
 cacheSolve <- function(x, ...) {
-  inv <- x$getinverse()
+  inv <- x$getinv()
   
   if (!is.null(inv)) {
     message("getting cached inverse")
     return(inv)
   }
   
-  mat <- x$get()
-  inv <- solve(mat, ...)
-  x$setinverse(inv)
+  data <- x$get()
+  inv <- solve(data, ...)
+  x$setinv(inv)
   inv
 }
+
